@@ -67,5 +67,5 @@ app.post("/contact", (req, res) => {
   messages.push(req.body);
   res.send(page("Message Sent! ✅", `<p>Thank you ${req.body.name}! We have received your message and will reply soon.</p><a href="/">Go Home</a>`));
 });
-const PORT = 3000;
+const PORT =process.env.PORT || 3000;
 app.listen(PORT, () => console.log("Running on " + PORT));
