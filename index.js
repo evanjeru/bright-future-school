@@ -1,71 +1,16 @@
-const express = require("express");
+const express = require('express');
 const app = express();
-app.use(express.urlencoded({ extended: true }));
-let admissions = [];
-let messages = [];
-function page(title, body) {
-  return `<body style="font-family:Arial;margin:0;background:#f8fafc">
-  <div style="background:#1e40af;color:white;padding:15px;text-align:center">
-  <h1 style="margin:0">🏫 Bright Future School</h1>
-  <p style="margin:5px">Learning Today, Leading Tomorrow</p>
-  <a href="/" style="color:white;margin:8px">Home</a>
-  <a href="/about" style="color:white;margin:8px">About</a>
-  <a href="/admissions" style="color:white;margin:8px">Admissions</a>
-  <a href="/results" style="color:white;margin:8px">Results</a>
-  <a href="/contact" style="color:white;margin:8px">Contact</a>
-  </div><div style="max-width:700px;margin:auto;padding:20px;background:white;min-height:400px">
-  <h2 style="color:#1e40af">${title}</h2>${body}</div>
-  <div style="text-align:center;padding:15px;color:#666">© 2026 Bright Future School | Rongai, Kenya | 0712 345 678</div></body>`;
+app.use(express.urlencoded({extended:true}));
+const PORT = process.env.PORT || 3000;
+function page(title, body){
+return `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>body{font-family:Arial;margin:0;background:#f3e8ff;color:#333}header{background:#6a1b9a;color:#fff;padding:50px 20px;text-align:center}header h1{font-size:38px}nav{background:#4a148c;padding:12px;text-align:center}nav a{color:#fff;margin:0 12px;text-decoration:none;font-weight:bold}.btn{background:#ff9800;color:#fff;padding:13px 25px;border-radius:30px;text-decoration:none;font-weight:bold;display:inline-block;margin:8px}section{max-width:950px;margin:25px auto;padding:22px;background:#fff;border-radius:15px}img{width:100%;border-radius:15px}h2{color:#6a1b9a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.box{background:#f9f0ff;padding:15px;border-radius:12px;text-align:center}input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px}footer{background:#4a148c;color:#fff;text-align:center;padding:20px}</style></head><body><header><h1>Bright Future School</h1><p>Admissions for January 2027 Now Open!</p><a class="btn" href="/admissions">Apply Now</a><a class="btn" href="/results">Check Results</a></header><nav><a href="/">Home</a><a href="/about">About</a><a href="/admissions">Admissions</a><a href="/results">Results</a><a href="/contact">Contact</a></nav>${body}<footer>Bright Future School | Rongai | Phone: 0722 000 000 | Email: info@brightfutureschool.com</footer></body></html>`;
 }
-app.get("/", (req, res) => {
-  res.send(page("Welcome to Bright Future School", `
- <img src="https://images.unsplash.com/photo-158058293207aed93b7b?w=900"style="width:100;border-radius:15px"> <p>We offer CBC classes from Playgroup to Grade 9. Safe, caring teachers, computer lab, sports and talent nurturing.</p>
-  <h3>📢 Latest News</h3>
-  <p>✅ Admissions for January 2027 Now Open!<br>✅ End Term Exams start next week<br>✅ Sports Day - Every Friday</p>
-  <a href="/admissions" style="background:#1e40af;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;display:inline-block">Apply Now</a>
-  <a href="/results" style="background:#16a34a;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;display:inline-block;margin-left:10px">Check Results</a>
-  `));
-});
-app.get("/about", (req, res) => {
-  res.send(page("About Us", `<p><b>Mission:</b> To nurture confident, disciplined and digital-ready learners.</p><p><b>We Offer:</b><br>• CBC - Playgroup to Grade 9<br>• Computer Studies & Coding<br>• Sports, Music & Art<br>• Lunch & Transport Available</p><p><b>School Hours:</b> Mon - Fri, 7:30am - 4:00pm</p>`));
-});
-app.get("/admissions", (req, res) => {
-  res.send(page("Admissions Form", `
-  <form action="/admissions" method="POST">
-  <input name="parent" placeholder="Parent Name" required style="padding:10px;width:90%;margin:5px"><br>
-  <input name="child" placeholder="Child Name" required style="padding:10px;width:90%;margin:5px"><br>
-  <input name="grade" placeholder="Class e.g Grade 4" required style="padding:10px;width:90%;margin:5px"><br>
-  <input name="phone" placeholder="Parent Phone e.g 0712345678" required style="padding:10px;width:90%;margin:5px"><br>
-  <button style="background:#16a34a;color:white;padding:12px 25px;border:none;border-radius:8px">Submit Application</button>
-  </form><p>Total Applications: ${admissions.length}</p>`));
-});
-app.post("/admissions", (req, res) => {
-  admissions.push(req.body);
-  res.send(page("Application Received! ✅", `<h3>Thank you ${req.body.parent}!</h3><p>Application for <b>${req.body.child}</b> to join <b>${req.body.grade}</b> received.</p><p>We will call you on ${req.body.phone} soon.</p><a href="/">Go Home</a>`));
-});
-app.get("/results", (req, res) => {
-  res.send(page("Check Results", `
-  <form action="/results" method="POST">
-  <input name="name" placeholder="Student Name" required style="padding:10px;width:90%;margin:5px"><br>
-  <input name="adm" placeholder="Admission No e.g 123" required style="padding:10px;width:90%;margin:5px"><br>
-  <button style="background:#1e40af;color:white;padding:12px 25px;border:none;border-radius:8px">Check Results</button>
-  </form><p>Try: Any name + Any number - demo results will show!</p>`));
-});
-app.post("/results", (req, res) => {
-  res.send(page("Results for " + req.body.name, `<p>Admission No: ${req.body.adm}</p><p>Maths: 78 - B+<br>English: 82 - A-<br>Science: 75 - B+<br>Kiswahili: 80 - A-<br><b>Mean: 78.7 - B+</b></p><p>Teacher Comment: Good work! Keep it up! 🌟</p><a href="/results">Check Another</a>`));
-});
-app.get("/contact", (req, res) => {
-  res.send(page("Contact Us", `
-  <p>📍 Rongai, Kajiado County<br>📞 0712 345 678<br>📧 info@brightfuture.ac.ke</p>
-  <form action="/contact" method="POST">
-  <input name="name" placeholder="Your Name" required style="padding:10px;width:90%;margin:5px"><br>
-  <textarea name="msg" placeholder="Your Message" required style="padding:10px;width:90%;height:80px;margin:5px"></textarea><br>
-  <button style="background:#1e40af;color:white;padding:12px 25px;border:none;border-radius:8px">Send Message</button>
-  </form>`));
-});
-app.post("/contact", (req, res) => {
-  messages.push(req.body);
-  res.send(page("Message Sent! ✅", `<p>Thank you ${req.body.name}! We have received your message and will reply soon.</p><a href="/">Go Home</a>`));
-});
-const PORT =process.env.PORT || 3000;
-app.listen(PORT, () => console.log("Running on " + PORT));
+app.get("/",(req,res)=>{res.send(page("Welcome to Bright Future School",`
+<section><h2>Welcome to Bright Future School</h2><img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=900"><p>Welcome to Bright Future School, a warm and caring Christian-based school in Rongai where every child is known, loved and helped to shine. We believe every child has a bright future, and we work with parents to build confidence, good character, and excellent results.</p><p>We offer CBC classes from Playgroup to Grade 9. Safe, caring teachers, computer lab, library, sports and music. Small classes so every child gets attention.</p></section>
+<section><h2>Our Facilities</h2><div class="grid"><div class="box"><img src="https://images.unsplash.com/photo-1521587760476-6c7b96d0d3f4?w=600"><h3>Books & Library</h3><p>Many story books and reading time every day.</p></div><div class="box"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600"><h3>Computer Lab</h3><p>Children learn computers from a young age.</p></div><div class="box"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=600"><h3>Sports</h3><p>Football, athletics and fun games for health.</p></div><div class="box"><img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600"><h3>Music</h3><p>Singing, instruments and talent shows.</p></div></div><div class="box" style="margin-top:15px"><h3>Safe Transport</h3><p>Safe school transport for Rongai, Matasia, Bulbul and Kiserian.</p></div></section>
+<section><h2>Latest News</h2><p><b>Admissions for January 2027 Now Open!</b> Apply early, spaces are limited.</p><p><b>End Term Exams start next week.</b> All learners should revise well and come on time.</p><p><b>School Trip:</b> Fun and learning trip coming soon.</p></section>`));});
+app.get("/about",(req,res)=>{res.send(page("About Us",`<section><h2>About Our School</h2><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=900"><p>Bright Future School was started with a dream - to give children in Rongai a school where they feel loved, safe and inspired to learn. We are a Christian-based school that teaches good morals, discipline and respect.</p><p>Our teachers are kind, trained and passionate. Our classes are small so no child is left behind. We teach CBC, and we also teach life skills, confidence and faith.</p><p><b>Mission:</b> To nurture confident, disciplined and God-fearing learners.</p><p><b>Vision:</b> To be a centre of excellence where every child shines.</p><p><b>Values:</b> Discipline, respect, honesty, hard work and love.</p></section>`));});
+app.get("/admissions",(req,res)=>{res.send(page("Admissions",`<section><h2>Admissions - January 2027</h2><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900"><p>Admissions are now open for Playgroup, PP1, PP2, Grade 1 to Grade 9. Apply early to secure a place!</p><form><input placeholder="Child Full Name"><select><option>Playgroup</option><option>PP1</option><option>PP2</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select><input placeholder="Parent Phone Number"><textarea placeholder="Message"></textarea><button class="btn" type="button">Submit Application</button></form></section>`));});
+app.get("/results",(req,res)=>{res.send(page("Results",`<section><h2>Check Results</h2><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900"><p>Enter your details to check results.</p><form><input placeholder="Learner Name"><input placeholder="Admission Number"><button class="btn" type="button">Check Results</button></form></section>`));});
+app.get("/contact",(req,res)=>{res.send(page("Contact",`<section><h2>Contact Us</h2><p><b>Phone / WhatsApp:</b> 0722 000 000</p><p><b>Email:</b> info@brightfutureschool.com</p><p><b>Location:</b> Rongai, Kajiado</p><form><input placeholder="Your Name"><input placeholder="Your Phone"><textarea placeholder="Your Message"></textarea><button class="btn" type="button">Send Message</button></form></section>`));});
+app.listen(PORT,()=>console.log("Running on "+PORT));
