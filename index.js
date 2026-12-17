@@ -19,7 +19,7 @@ function page(title, body) {
 }
 app.get("/", (req, res) => {
   res.send(page("Welcome to Bright Future School", `
-  <p>We offer CBC classes from Playgroup to Grade 9. Safe, caring teachers, computer lab, sports and talent nurturing.</p>
+ <img src="https://images.unsplash.com/photo-158058293207aed93b7b?w=900"style="width:100;border-radius:15px"> <p>We offer CBC classes from Playgroup to Grade 9. Safe, caring teachers, computer lab, sports and talent nurturing.</p>
   <h3>📢 Latest News</h3>
   <p>✅ Admissions for January 2027 Now Open!<br>✅ End Term Exams start next week<br>✅ Sports Day - Every Friday</p>
   <a href="/admissions" style="background:#1e40af;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;display:inline-block">Apply Now</a>
